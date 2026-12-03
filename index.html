@@ -56,12 +56,17 @@ document
       }
     );
 
-    if (response.ok) {
-      alert('Message sent!');
-      form.reset();
-    } else {
-      alert('Something went wrong.');
-    }
+    const text = await response.text();
+
+console.log("Status:", response.status);
+console.log("Response:", text);
+
+if (response.ok) {
+  alert('Message sent!');
+  form.reset();
+} else {
+  alert(`Error ${response.status}: ${text}`);
+}
   });
 </script>
 
